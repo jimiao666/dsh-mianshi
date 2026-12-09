@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jimiao666.github.io/dsh-mianshi/sitemap.xml
