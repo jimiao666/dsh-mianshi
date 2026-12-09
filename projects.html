@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>莫汉龙 · HR 工具项目卡 | 绩效诊断 / 简历筛选 / 岗位拆解 / AI 面试官</title>
+<meta name="description" content="四个可复算的 HR 工具：绩效体系诊断（卡方与外部对账）、简历筛选与复核（规则层 + AI 复核）、岗位任务拆解（四维判据）、AI 面试官（追问与三维评分）。每个项目给出问题、做法、实测数字与能力边界。">
+<link rel="canonical" href="https://jimiao666.github.io/dsh-mianshi/projects.html">
+<style>
+  :root{--ink:#1a1f2b;--muted:#5b6474;--line:#dfe3ea;--accent:#9a6b1f;--bg:#fbfaf7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  main{max-width:820px;margin:0 auto;padding:48px 24px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:36px}
+  h1{font-size:28px;margin:0 0 8px}
+  .sub{color:var(--muted);font-size:15px}
+  .lead{margin:18px 0 0;font-size:15px}
+  section{margin:0 0 40px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+  h2{font-size:20px;margin:0 0 4px}
+  .tag{font-size:13px;color:var(--accent);letter-spacing:.5px}
+  dl{margin:14px 0 0}
+  dt{font-weight:600;font-size:14px;color:var(--muted);margin-top:12px}
+  dd{margin:2px 0 0}
+  .num{font-variant-numeric:tabular-nums}
+  footer{margin-top:40px;color:var(--muted);font-size:14px;line-height:1.9}
+  a{color:var(--accent)}
+  @media print{body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>HR 工具项目卡</h1>
+  <div class="sub">莫汉龙 · 玉林师范学院 · 行政管理 · 独立完成</div>
+  <p class="lead">四个本地工具，都是零依赖、可复算、带外部对账的。下面每张卡只写四件事：解决什么问题、怎么做、实测数字、做不到什么。数字的样本量和口径都写在句子里，没有的就不写。</p>
+  <div class="sub" style="margin-top:10px">最后更新：2026-12-09</div>
+</header>
+
+<section id="perf-lab">
+  <h2>绩效体系诊断器（perf-lab）</h2>
+  <div class="tag">输入一个部门一季度的绩效表，输出「这套考核哪里失灵了」</div>
+  <dl>
+    <dt>解决什么问题</dt>
+    <dd>绩效数据看着正常，评语却站不住脚；HR 只能凭直觉说「分布不对」，说不出具体哪条规则失灵。</dd>
+    <dt>怎么做</dt>
+    <dd>把 9 个统计信号归成 5 个机制假设，按证据强度排序；每条结论标注「实测 / 推断 / 未检验」，说不清的不说。</dd>
+    <dt>实测数字</dt>
+    <dd class="num">103 条自检 + 25 项外部对账（卡方临界值对公开表、相关系数对手算样例）。第一次对账就抓出自己的错：自由度算成 8 写成 14，而公开表是 15.51。另做 10 份边界样本，三人小组全 A 时直接报「统计上无法判定，建议 HR 做定性访谈」。</dd>
+    <dt>做不到什么</dt>
+    <dd>它只负责把「该问的问题」和证据等级列出来，不给管理决策；样本量小的时候，结论只能当假设。</dd>
+  </dl>
+</section>
+
+<section id="hr-lab">
+  <h2>简历筛选与复核器（hr-lab V2）</h2>
+  <div class="tag">贴一份 JD 和若干简历：规则层先跑，AI 复核第二道，最后一步永远交给人</div>
+  <dl>
+    <dt>解决什么问题</dt>
+    <dd>简历太多人工筛不动，交给 AI 又会编理由；HR 需要的是「值得看一眼」的排序，不是自动淘汰。</dd>
+    <dt>怎么做</dt>
+    <dd>规则层是纯函数、可复算的（关键词加权 + 硬条件双轨）；AI 只复核 30–60 分这个灰区，而且必须由人点按钮、确认简历全文出本机之后才发。</dd>
+    <dt>实测数字</dt>
+    <dd class="num">6 份真简历复现出 88 / 46 / 31 / 23 四档判定，与人工评判一致；一位术语密度低但有数字的候选人从 46 分被捞回 85 分；筛选流程从 5 步压到 3 步，同期邀约率 12%→21%——样本只有 6 份，只当假设，不当结论。</dd>
+    <dt>做不到什么</dt>
+    <dd>它给的是排序和理由，不替人做录用决定；6 份样本不足以证明泛化能力。</dd>
+  </dl>
+</section>
+
+<section id="job-lab">
+  <h2>岗位任务拆解器（job-lab）</h2>
+  <div class="tag">输入一份 JD，输出「这个岗位由哪些动作组成、哪些能被工具接走」</div>
+  <dl>
+    <dt>解决什么问题</dt>
+    <dd>JD 写得虚，谁都写「沟通能力强」，招进来才发现要的是别的东西。</dd>
+    <dt>怎么做</dt>
+    <dd>自建四维判据：可结构化、涉外部、要背责任、依赖现场；每条动作打 0–2 分，再映射成「AI 可代做 / AI 辅助 / 必须人做」三档。</dd>
+    <dt>实测数字</dt>
+    <dd class="num">用 20 条真实 JD 压测（腾讯 8 条 + 米哈游 12 条）：40 条动作里有 22 条判不出来，据此把适用范围锁死在 HR / 职能 / 运营类；166 条自检覆盖边界。</dd>
+    <dt>做不到什么</dt>
+    <dd>判不出来就写「判不出来」，拒绝靠扩词典把「不知道」包装成「知道」；出了职能类岗位，结论不作数。</dd>
+  </dl>
+</section>
+
+<section id="interview-lab">
+  <h2>AI 面试官 · 结构化模拟面试（interview-lab）</h2>
+  <div class="tag">贴一段 JD 和简历，出定制题；语音或打字作答，按三维矩阵打分并追问</div>
+  <dl>
+    <dt>解决什么问题</dt>
+    <dd>背得滚瓜烂熟的开场白，被追问一句就接不住；网上的题库只给题，不给「答到什么算过」的判据。</dd>
+    <dt>怎么做</dt>
+    <dd>30 道通用题 + 按 JD 生成 5 道定制题；追问分五类（要数字、要反例、要取舍、要边界、要复盘）；评分三维加权——业务匹配 40 / 逻辑复盘 30 / 沟通抗压 30，另设 5 条红线（冲突数字、归因外推、抢功、造假、甩锅），触发即否决。</dd>
+    <dt>实测数字</dt>
+    <dd class="num">一次真实评分 63 分（业务 59 / 逻辑 72 / 沟通 60），三条追问都指向回答里的空洞；本机跑通「语音转写 → 评分 → 报告」全链路，报告可导出 Markdown / JSON / PDF。</dd>
+    <dt>做不到什么</dt>
+    <dd>它给的是「值得追问的点」，不是录用结论；同一份回答重跑会有小幅波动，终面仍要人来做。</dd>
+  </dl>
+</section>
+
+<footer>
+  <div>联系方式：2947200862@qq.com</div>
+  <div>说明：以上数字均来自本机运行的实测记录，样本量随时写在句子里；没有公开数据的场景直接写「尚无可公开数据」，不做外推。</div>
+</footer>
+</main>
+</body>
+</html>
